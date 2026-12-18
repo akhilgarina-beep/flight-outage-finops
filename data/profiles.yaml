@@ -1,1 +1,77 @@
+# Airline business profiles used by the loss engine.
+# Edit these numbers to match a real carrier. All money is in USD.
 
+profiles:
+  regional:
+    name: "Regional Carrier"
+    online_bookings_per_hour: 120        # tickets sold online at peak
+    avg_ticket_price: 210.0
+    booking_conversion_loss_rate: 0.85   # share of bookings that never come back after a failure
+    peak_hour_multiplier: 1.6            # applied during peak travel hours (06:00-09:00, 16:00-20:00 local)
+    employees_affected: 400              # gate agents, ops, call center, dispatch
+    avg_hourly_labor_cost: 38.0
+    productivity_loss_rate: 0.7          # share of affected staff who are blocked
+    flights_per_hour: 18
+    delay_cost_per_flight_hour: 4200.0   # crew, fuel burn on ground, gate fees
+    flights_delayed_rate: 0.35
+    vendor_contracts:
+      - name: "Passenger Service System (PSS)"
+        sla_uptime_pct: 99.9
+        penalty_per_breach: 25000.0
+        penalty_per_minute_over_sla: 150.0
+      - name: "Crew Scheduling Vendor"
+        sla_uptime_pct: 99.5
+        penalty_per_breach: 10000.0
+        penalty_per_minute_over_sla: 60.0
+
+  national:
+    name: "National Carrier"
+    online_bookings_per_hour: 900
+    avg_ticket_price: 340.0
+    booking_conversion_loss_rate: 0.8
+    peak_hour_multiplier: 1.8
+    employees_affected: 4000
+    avg_hourly_labor_cost: 46.0
+    productivity_loss_rate: 0.65
+    flights_per_hour: 160
+    delay_cost_per_flight_hour: 6800.0
+    flights_delayed_rate: 0.4
+    vendor_contracts:
+      - name: "Passenger Service System (PSS)"
+        sla_uptime_pct: 99.95
+        penalty_per_breach: 150000.0
+        penalty_per_minute_over_sla: 900.0
+      - name: "Crew Scheduling Vendor"
+        sla_uptime_pct: 99.9
+        penalty_per_breach: 60000.0
+        penalty_per_minute_over_sla: 400.0
+      - name: "Payments Gateway"
+        sla_uptime_pct: 99.99
+        penalty_per_breach: 80000.0
+        penalty_per_minute_over_sla: 500.0
+
+  global:
+    name: "Global Network Carrier"
+    online_bookings_per_hour: 3500
+    avg_ticket_price: 520.0
+    booking_conversion_loss_rate: 0.75
+    peak_hour_multiplier: 2.0
+    employees_affected: 15000
+    avg_hourly_labor_cost: 52.0
+    productivity_loss_rate: 0.6
+    flights_per_hour: 480
+    delay_cost_per_flight_hour: 9500.0
+    flights_delayed_rate: 0.45
+    vendor_contracts:
+      - name: "Passenger Service System (PSS)"
+        sla_uptime_pct: 99.99
+        penalty_per_breach: 500000.0
+        penalty_per_minute_over_sla: 3000.0
+      - name: "Crew Scheduling Vendor"
+        sla_uptime_pct: 99.95
+        penalty_per_breach: 200000.0
+        penalty_per_minute_over_sla: 1200.0
+      - name: "Payments Gateway"
+        sla_uptime_pct: 99.99
+        penalty_per_breach: 250000.0
+        penalty_per_minute_over_sla: 1500.0
