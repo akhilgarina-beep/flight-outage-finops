@@ -1,1 +1,10 @@
-
+{
+  "provider": "AWS",
+  "region": "us-east-1",
+  "service": "EC2 / RDS / API Gateway",
+  "title": "Increased error rates and latencies in US-EAST-1",
+  "severity": "major",
+  "start": "2026-07-14T12:15:00+00:00",
+  "end": "2026-07-14T15:45:00+00:00",
+  "description": "Sample replay: a multi-hour US-EAST-1 disruption affecting compute, database and API endpoints. Used for demos and tests."
+}
